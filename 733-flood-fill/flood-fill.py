@@ -1,14 +1,12 @@
 class Solution:
     def floodFill(self, image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]:
         start=image[sr][sc]
-        
-        visited=set()
         row=len(image)
         cols=len(image[0])
+        if image[sr][sc]==color:
+            return image
         def dfs(r,c):
             if r<0 or r>=row or c<0 or c>=cols :
-                return
-            if image[r][c] == color :
                 return
             if image[r][c]==start:
                 image[r][c]=color
