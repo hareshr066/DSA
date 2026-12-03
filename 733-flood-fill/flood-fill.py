@@ -8,14 +8,14 @@ class Solution:
         def dfs(r,c):
             if r<0 or r>=row or c<0 or c>=cols :
                 return
-            if (r,c) not in visited:
-                visited.add((r,c))
-                if image[r][c]==start:
-                    image[r][c]=color
-                    dfs(r+1,c)
-                    dfs(r-1,c)
-                    dfs(r,c+1)
-                    dfs(r,c-1)
+            if image[r][c] == color :
+                return
+            if image[r][c]==start:
+                image[r][c]=color
+                dfs(r+1,c)
+                dfs(r-1,c)
+                dfs(r,c+1)
+                dfs(r,c-1)
         
         dfs(sr,sc)
         return image
