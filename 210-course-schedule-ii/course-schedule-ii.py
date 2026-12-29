@@ -1,27 +1,32 @@
 class Solution:
-    def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
+    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:
         V = numCourses
         graph = [[] for _ in range(V)]
         for u, v in prerequisites:
             graph[v].append(u)
-        visited = [False] * V
-        pathvis = [False] * V
-        order = []
+        # 0 = Not visited, 1 = Visiting, 2 = Completely visited
+        visited = [0] * V
+        stack = []
         def dfs(node):
-            visited[node] = True
-            pathvis[node] = True
+            # Cycle detected: node is already in current DFS path
+            if visited[node] == 1:
+                return False
+            # Already processed
+            if visited[node] == 2:
+                return True
+            visited[node] = 1
             for nei in graph[node]:
-                if not visited[nei]:
-                    if dfs(nei):
-                        return True
-                elif pathvis[nei]:
-                    return True
-            pathvis[node] = False
-            order.append(node)
-            return False
+                if not dfs(nei):
+                    return False
+            # Mark completely processed
+            visited[node] = 2
+            # Add after processing all neighbours
+            stack.append(node)
+            return True
         for i in range(V):
-            if not visited[i]:
-                if dfs(i):
+            if visited[i] == 0:
+                if not dfs(i):
                     return []
-        order.reverse()
-        return order
+
+        # Reverse postorder gives topological ordering
+        return stack[::-1]
