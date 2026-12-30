@@ -1,6 +1,6 @@
 class Solution:
     def makeConnected(self, n: int, connections: list[list[int]]) -> int:
-        parent=list(range(n+1))
+        parent=list(range(n))
         if len(connections)<n-1:
             return -1
         def find(x):
