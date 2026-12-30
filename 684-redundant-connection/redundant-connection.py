@@ -1,24 +1,21 @@
 class Solution:
     def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:
-        n = len(edges)
-        adj = [[] for _ in range(n + 1)]
-        def dfs(node, par):
-            if visit[node]:
+        parent=list(range(len(edges)+1))
+        def find(x):
+            if parent[x]!=x:
+                parent[x]=find(parent[x])
+            return parent[x]
+        def union (a,b):
+            root_a=find(a)
+            root_b=find(b)
+            if root_a==root_b:
                 return True
-            visit[node] = True
-            for nei in adj[node]:
-                if nei == par:
-                    continue
-                if dfs(nei, node):
-                    return True
+            parent[root_b]=root_a
             return False
-        for u, v in edges:
-            adj[u].append(v)
-            adj[v].append(u)
-            visit = [False] * (n + 1)
-
-            if dfs(u, -1):
-                return [u, v]
+        for u,v in edges:
+            if union(u,v):
+                return [u,v]
         return []
+            
 
        
