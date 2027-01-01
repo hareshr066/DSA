@@ -4,8 +4,8 @@
 class Solution:
     def firstBadVersion(self, n: int) -> int:
         left,right = 1 ,n
-        if n<=1:
-            return n
+        # if n<=1:
+        #     return n
        #1l 2r
         while left<=right:
             mid=(left+right)//2
